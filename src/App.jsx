@@ -1,7 +1,7 @@
 import React, { useMemo, useState, useEffect } from "react";
 
 /**
- * Feng Shui Nederland — Nine Star Ki
+ * Path of Nine — Nine Star Ki
  * + Vercel Web Analytics events (install / pwa_open / web_open)
  *   - geen update-banner
  *   - geen SW-reload code
@@ -27,16 +27,16 @@ function TrackAnalytics() {
 }
 
 // ====== BRAND SETTINGS ======
-const DEFAULT_LOGO = "/logo.png?v=4"; // zet je echte logo in /public/logo.png
+const DEFAULT_LOGO = "./path-of-nine.svg";
 const BRAND = {
-  name: "Feng Shui Nederland",
+  name: "Path of Nine",
   colors: {
-    primary: "#ff6342", // vuur
-    water:   "#84b9db", // water
-    wood:    "#72955d", // hout
-    earth:   "#bc8163", // aarde
-    metal:   "#737373", // metaal
-    base:    "#fbf2f0", // zachte achtergrond
+    primary: "#e5c38b", // vuur
+    water:   "#7fa7ce", // water
+    wood:    "#83a77b", // hout
+    earth:   "#c6a16c", // aarde
+    metal:   "#c9ced9", // metaal
+    base:    "#51435f", // zachte achtergrond
   },
 };
 
@@ -131,7 +131,7 @@ function sequenceFromDataset(date) {
 // ===== UI helpers =====
 function colorFor(n) {
   let bg = BRAND.colors.earth;
-  if (n === 9) bg = BRAND.colors.primary;
+  if (n === 9) bg = "#c77760";
   else if (n === 1) bg = BRAND.colors.water;
   else if (n === 3 || n === 4) bg = BRAND.colors.wood;
   else if (n === 6 || n === 7) bg = BRAND.colors.metal;
@@ -186,7 +186,7 @@ function Properties({ n }) {
 }
 function Card({ title, n }) {
   return (
-    <div>
+    <div className="pon-star">
       <h3 className="font-medium mb-2" style={{ color: BRAND.colors.metal }}>{title}</h3>
       <StarBadge n={n} />
       <div className="mt-3"><Properties n={n} /></div>
@@ -223,7 +223,7 @@ function InstallAppButton() {
     <button
       onClick={onClick}
       className="px-3 py-2 rounded-xl text-sm font-medium shadow-sm"
-      style={{ backgroundColor: BRAND.colors.primary, color: "#fff" }}
+      style={{ backgroundColor: BRAND.colors.primary, color: "#20182b" }}
     >
       App installeren
     </button>
@@ -235,14 +235,7 @@ export default function NineStarKiApp() {
   const [birthDay, setBirthDay] = useState("15");
   const [birthMonth, setBirthMonth] = useState("8");
   const [birthYear, setBirthYear] = useState("1990");
-  const [logoUrl, setLogoUrl] = useState(DEFAULT_LOGO);
 
-  useEffect(() => {
-    try {
-      const v = localStorage.getItem("fsn_logo_data_uri");
-      if (v) setLogoUrl(v);
-    } catch (e) {}
-  }, []);
 
   const result = useMemo(() => {
     if (!birthDay || !birthMonth || birthYear.length < 4) return null;
@@ -265,43 +258,22 @@ export default function NineStarKiApp() {
     return { date: d, info: { yearStar: seq.year, monthStar: seq.month, dayStar: seq.day, monthLabel: seq.monthLabel } };
   }, [birthDay, birthMonth, birthYear]);
 
-  const headerBg = "linear-gradient(90deg, " + BRAND.colors.base + ", #ffffff)";
+
 
   return (
-    <div className="min-h-screen text-slate-900" style={{ background: "linear-gradient(180deg, " + BRAND.colors.base + " 0%, #ffffff 60%)" }}>
-      <div className="max-w-4xl mx-auto px-4 py-10">
-        <header className="mb-8 rounded-2xl shadow-sm ring-1" style={{ background: headerBg, borderColor: BRAND.colors.base }}>
-          <div className="flex items-center justify-between gap-4 p-5">
-            <div className="flex items-center gap-4">
-              <div className="p-2 rounded-full ring-1 shadow-sm" style={{ borderColor: BRAND.colors.metal, backgroundColor: "#ffffff" }}>
-                <div className="w-16 h-16 rounded-full flex items-center justify-center" style={{ background: `radial-gradient(circle at 30% 30%, #fff, ${BRAND.colors.base})` }}>
-                  <img
-                    src={logoUrl}
-                    alt="Feng Shui Nederland"
-                    className="w-12 h-12 object-contain"
-                    style={{ filter: "drop-shadow(0 1px 1px rgba(0,0,0,.15))" }}
-                    onError={() => {
-                      if (logoUrl !== "/icons/icon-192.png?v=4") setLogoUrl("/icons/icon-192.png?v=4");
-                    }}
-                  />
-                </div>
-              </div>
-              <div>
-                <h1 className="text-3xl font-bold tracking-tight" style={{ color: BRAND.colors.primary }}>{BRAND.name}</h1>
-                <p className="text-slate-600">Feng Shui Nederland - DE Nine Star Ki calculator</p>
-              </div>
-            </div>
-            <InstallAppButton />
-          </div>
-          <div style={{ height: 4, backgroundColor: BRAND.colors.primary, borderBottomLeftRadius: 16, borderBottomRightRadius: 16 }} />
+    <div className="pon-app">
+      <div className="pon-shell">
+        <header className="pon-header">
+          <div className="pon-brand"><img src={DEFAULT_LOGO} alt="" width="58" height="58"/><div><span className="pon-wordmark">PATH OF NINE</span><span className="pon-subbrand">NINE STAR KI</span></div></div>
+          <InstallAppButton />
         </header>
-
-        <div className="bg-white rounded-2xl shadow-sm ring-1 p-5 mb-8" style={{ borderColor: BRAND.colors.base }}>
+        <div className="pon-intro"><p className="pon-kicker">✦ ONTDEK JOUW ENERGIE</p><h1>Jouw <em>Nine Star Ki.</em></h1><p>Drie getallen, drie kanten van jezelf. Ontdek je persoonlijke energiereeks met je geboortedatum.</p></div>
+        <div className="pon-panel pon-form" style={{ borderColor: BRAND.colors.base }}>
           <label className="block text-sm font-medium" style={{ color: BRAND.colors.metal }}>Geboortedatum</label>
-          <p className="mt-1 text-xs text-slate-500">Vul je datum in met losse velden. Zo werkt het op elke telefoon.</p>
+          <p className="mt-1 text-xs text-slate-500">Vul je geboortedatum in. Je resultaat verschijnt direct.</p>
           <div className="mt-3 grid grid-cols-3 gap-3">
             <div>
-              <label className="block text-xs font-medium text-slate-500 mb-1">Dag</label>
+              <label htmlFor="birth-day" className="block text-xs font-medium text-slate-500 mb-1">Dag</label>
               <input
                 type="text"
                 inputMode="numeric"
@@ -309,17 +281,17 @@ export default function NineStarKiApp() {
                 maxLength={2}
                 className="w-full rounded-xl border px-3 py-2 focus:outline-none"
                 style={{ borderColor: BRAND.colors.base }}
-                value={birthDay}
+                id="birth-day" value={birthDay}
                 onChange={(e) => setBirthDay(e.target.value.replace(/\D/g, "").slice(0, 2))}
                 placeholder="15"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-500 mb-1">Maand</label>
+              <label htmlFor="birth-month" className="block text-xs font-medium text-slate-500 mb-1">Maand</label>
               <select
                 className="w-full rounded-xl border px-3 py-2 focus:outline-none bg-white"
                 style={{ borderColor: BRAND.colors.base }}
-                value={birthMonth}
+                id="birth-month" value={birthMonth}
                 onChange={(e) => setBirthMonth(e.target.value)}
               >
                 <option value="1">Jan</option>
@@ -337,7 +309,7 @@ export default function NineStarKiApp() {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-500 mb-1">Jaar</label>
+              <label htmlFor="birth-year" className="block text-xs font-medium text-slate-500 mb-1">Jaar</label>
               <input
                 type="text"
                 inputMode="numeric"
@@ -345,7 +317,7 @@ export default function NineStarKiApp() {
                 maxLength={4}
                 className="w-full rounded-xl border px-3 py-2 focus:outline-none"
                 style={{ borderColor: BRAND.colors.base }}
-                value={birthYear}
+                id="birth-year" value={birthYear}
                 onChange={(e) => setBirthYear(e.target.value.replace(/\D/g, "").slice(0, 4))}
                 placeholder="1990"
               />
@@ -355,24 +327,24 @@ export default function NineStarKiApp() {
 
         {result && result.info ? (
           <main className="space-y-6">
-            <section className="bg-white rounded-2xl shadow-sm ring-1 p-6" style={{ borderColor: BRAND.colors.base }}>
-              <h2 className="text-xl font-semibold mb-4" style={{ color: BRAND.colors.primary }}>Jouw Nine Star Ki</h2>
-              <div className="text-sm mb-4" style={{ color: BRAND.colors.metal }}>
+            <section className="pon-panel" style={{ borderColor: BRAND.colors.base }}>
+              <h2 className="pon-section-title" style={{ color: BRAND.colors.primary }}>Jouw Nine Star Ki</h2>
+              <div className="pon-result-line" style={{ color: BRAND.colors.metal }}>
                 Reeks:{" "}
                 <span className="font-semibold" style={{ color: BRAND.colors.primary }}>
                   {result.info.yearStar} – {result.info.monthStar} – {result.info.dayStar}
                 </span>
                 <span className="ml-2 text-slate-500">({result.info.monthLabel})</span>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <Card title="Je Energie" n={result.info.yearStar} />
-                <Card title="Je Emotie" n={result.info.monthStar} />
-                <Card title="Je Actie" n={result.info.dayStar} />
+              <div className="pon-stars">
+                <Card title="Je energie" n={result.info.yearStar} />
+                <Card title="Je emotie" n={result.info.monthStar} />
+                <Card title="Je actie" n={result.info.dayStar} />
               </div>
             </section>
 
-            <section className="bg-white rounded-2xl shadow-sm ring-1 p-6" style={{ borderColor: BRAND.colors.base }}>
-              <h3 className="text-base font-semibold mb-3" style={{ color: BRAND.colors.primary }}>Energiestroom</h3>
+            <section className="pon-panel" style={{ borderColor: BRAND.colors.base }}>
+              <h3 className="pon-section-title" style={{ color: BRAND.colors.primary }}>Energiestroom</h3>
               <p className="text-sm" style={{ color: BRAND.colors.metal }}>
                 {flowSummary(result.info.yearStar, result.info.monthStar, result.info.dayStar)}
               </p>
@@ -387,7 +359,7 @@ export default function NineStarKiApp() {
         )}
 
         <footer className="mt-10 text-xs" style={{ color: BRAND.colors.metal }}>
-          © {new Date().getFullYear()} {BRAND.name}.
+          <p>Gratis calculator · Geen account nodig</p><p>© {new Date().getFullYear()} Path of Nine</p><a href="https://pathofnine.app/" target="_blank" rel="noopener noreferrer">Ontdek Path of Nine ↗</a>
         </footer>
       </div>
 
