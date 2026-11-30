@@ -349,6 +349,12 @@ export default function NineStarKiApp() {
                 {flowSummary(result.info.yearStar, result.info.monthStar, result.info.dayStar)}
               </p>
             </section>
+            <section className="pon-panel pon-discover">
+              <p className="pon-kicker">✦ VERDIEP JE KENNIS</p>
+              <h2 className="pon-section-title">Wat vertelt jouw reeks nog meer?</h2>
+              <p>Ontdek de betekenis van de negen sterren, de vijf elementen, de Chinese dierenriem en de wisselende jaar- en maandenergieën op Path of Nine.</p>
+              <a className="pon-discover-link" href="https://pathofnine.app/" target="_blank" rel="noopener noreferrer">Meer ontdekken op Path of Nine <span aria-hidden="true">↗</span></a>
+            </section>
           </main>
         ) : (
           <p className="text-slate-600">
