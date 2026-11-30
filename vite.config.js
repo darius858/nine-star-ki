@@ -20,6 +20,7 @@ export default defineConfig({
       },
 
       includeAssets: [
+        'path-of-nine.svg',
         'favicon.svg',
         'apple-touch-icon.png',
         'icons/icon-192.png',
@@ -27,13 +28,14 @@ export default defineConfig({
       ],
 
       manifest: {
-        name: 'Feng Shui Nederland — Nine Star Ki',
+        name: 'Nine Star Ki – Path of Nine',
         short_name: 'Nine Star Ki',
         start_url: '/',
         display: 'standalone',
-        background_color: '#ffffff',
-        theme_color: '#ff6342',
+        background_color: '#191626',
+        theme_color: '#191626',
         icons: [
+          { src: '/path-of-nine.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
           { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
           { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
